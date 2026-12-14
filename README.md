@@ -14,9 +14,9 @@ Dar a Almara una vitrina en internet donde los clientes puedan ver el menú, y u
 ## Qué hace
 
 **Página pública**
-- Portada, menú de productos con filtro por categoría, promociones, sección "Nosotros" y ubicación.
+- Portada, menú de productos con filtro por categoría, promociones, sección "Nosotros".
 - Solo se muestran los productos activos.
-- Diseño adaptable a celular.
+- Diseño adaptable a celular..
 
 **Panel interno**
 - **Productos:** agregar al menú, editar, desactivar y reactivar.
