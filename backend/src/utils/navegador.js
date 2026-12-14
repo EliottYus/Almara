@@ -1,6 +1,3 @@
-// ------datos del cliente que se guardan en el log: ip y navegador------
-
-// ------deja la ip en un formato mas limpio (sin el ::ffff: de ipv6)------
 export function limpiarIp(ip = '') {
   let limpia = String(ip).trim();
   if (limpia.startsWith('::ffff:')) limpia = limpia.slice(7);
@@ -12,8 +9,6 @@ export function limpiarIp(ip = '') {
 export function obtenerIp(req) {
   return limpiarIp(req.ip || (req.socket && req.socket.remoteAddress) || '');
 }
-
-// ------saca el navegador y el sistema operativo del user agent (ejemplo: chrome 126 en windows)------
 export function describirNavegador(agente = '') {
   const ua = String(agente);
   if (!ua) return 'Desconocido';
@@ -38,8 +33,6 @@ export function describirNavegador(agente = '') {
 
   return `${navegador} en ${sistema}`;
 }
-
-// ------junta ip, navegador legible y el user agent completo------
 export function datosCliente(req) {
   const agente = String(req.headers['user-agent'] || '').slice(0, 400);
   return { ip: obtenerIp(req), navegador: describirNavegador(agente), agente };

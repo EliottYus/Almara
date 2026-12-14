@@ -1,11 +1,8 @@
-// ------sesiones: cada login crea una fila y el logout (o el vencimiento) la cierra------
 import crypto from 'node:crypto';
 import { consultar } from '../config/baseDatos.js';
 import { EVENTOS } from '../config/constantes.js';
 import { fechaExpiraSesion } from './tokens.js';
 import { registrarEvento } from './bitacora.js';
-
-// ------crea una sesion nueva y devuelve su id------
 export async function crearSesion({ usuarioId, ip, navegador }) {
   const id = crypto.randomUUID();
   const ahora = new Date();
@@ -15,8 +12,6 @@ export async function crearSesion({ usuarioId, ip, navegador }) {
   );
   return id;
 }
-
-// ------cierra una sesion (devuelve true si estaba abierta)------
 export async function cerrarSesionPorId(sesionId) {
   const { rows } = await consultar(
     'update sesiones set cerrada_en = $1 where id = $2 and cerrada_en is null returning id',
@@ -24,13 +19,9 @@ export async function cerrarSesionPorId(sesionId) {
   );
   return rows.length > 0;
 }
-
-// ------cierra todas las sesiones abiertas de un usuario (al desactivarlo o cambiar su clave)------
 export async function cerrarSesionesDeUsuario(usuarioId) {
   await consultar('update sesiones set cerrada_en = $1 where usuario_id = $2 and cerrada_en is null', [new Date(), usuarioId]);
 }
-
-// ------cierra las sesiones vencidas y deja el evento salida con la hora en que vencieron------
 export async function cerrarSesionesVencidas() {
   const { rows } = await consultar(
     `update sesiones s

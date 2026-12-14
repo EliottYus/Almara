@@ -1,6 +1,3 @@
-// ------pie de la pagina publica------
-
-// ------nombre, frase y derechos------
 export function Footer() {
   return (
     <footer className="footer">

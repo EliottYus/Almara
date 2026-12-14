@@ -1,9 +1,6 @@
-// ------controlador del log de acceso (solo administrador, no se puede borrar ni editar)------
 import { consultar } from '../config/baseDatos.js';
 import { EVENTOS } from '../config/constantes.js';
 import { leerBusqueda, leerFecha, leerPaginacion } from '../utils/validaciones.js';
-
-// ------get /logs: ingresos, salidas y fallos con filtros por usuario, evento y fechas, con paginas------
 export async function listarLogs(req, res) {
   const usuario = leerBusqueda(req.query.usuario);
   const evento = Object.values(EVENTOS).includes(req.query.evento) ? req.query.evento : null;

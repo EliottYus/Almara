@@ -1,4 +1,3 @@
-// ------validaciones de todos los campos que entran a la api (el frontend tiene otras parecidas, pero estas son las que mandan)------
 import { CATEGORIAS, ROLES, DESFASE_ZONA } from '../config/constantes.js';
 import { evaluarContrasena } from './seguridadContrasena.js';
 
@@ -7,29 +6,19 @@ const REGEX_USUARIO = /^[a-zA-Z0-9_.]{4,20}$/;
 const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_TELEFONO = /^\+?[0-9][0-9 -]{5,18}[0-9]$/;
 const REGEX_TOKEN = /^[a-f0-9]{64}$/;
-
-// ------dice si el objeto de errores trae algo------
 export function hayErrores(errores) {
   return Object.keys(errores).length > 0;
 }
-
-// ------quita espacios de los extremos y los repetidos del medio------
 export function limpiarTexto(valor) {
   return typeof valor === 'string' ? valor.trim().replace(/\s+/g, ' ') : '';
 }
-
-// ------revisa un correo (devuelve true si esta bien)------
 export function correoValido(correo) {
   return REGEX_CORREO.test(correo) && correo.length <= 120;
 }
-
-// ------revisa un telefono: de 7 a 15 digitos, se permite + espacios y guion------
 export function telefonoValido(telefono) {
   const digitos = telefono.replace(/\D/g, '').length;
   return REGEX_TELEFONO.test(telefono) && digitos >= 7 && digitos <= 15;
 }
-
-// ------revisa la contrasena nueva y devuelve el mensaje de error (o null si esta bien)------
 export function errorDeContrasena(contrasena) {
   if (typeof contrasena !== 'string' || contrasena.length === 0) return 'Escribe una contraseña';
   if (contrasena.length < 8) return 'La contraseña debe tener al menos 8 caracteres';
@@ -38,8 +27,6 @@ export function errorDeContrasena(contrasena) {
   if (resultado.nivel === 'debil') return `Tu contraseña es débil: ${resultado.faltantes.join(', ')}`;
   return null;
 }
-
-// ------valida el formulario de registro------
 export function validarRegistro(datos = {}) {
   const errores = {};
   const valores = {
@@ -56,8 +43,6 @@ export function validarRegistro(datos = {}) {
   if (typeof datos.confirmar === 'string' && datos.confirmar !== valores.contrasena) errores.confirmar = 'Las contraseñas no coinciden';
   return { errores, valores };
 }
-
-// ------valida lo minimo del login (no se revisa la fuerza porque solo se compara)------
 export function validarLogin(datos = {}) {
   const errores = {};
   const valores = {
@@ -69,16 +54,12 @@ export function validarLogin(datos = {}) {
   else if (valores.contrasena.length > 100) errores.contrasena = 'La contraseña es demasiado larga';
   return { errores, valores };
 }
-
-// ------valida el correo del formulario de recuperar contrasena------
 export function validarRecuperacion(datos = {}) {
   const errores = {};
   const valores = { correo: limpiarTexto(datos.correo).toLowerCase() };
   if (!correoValido(valores.correo)) errores.correo = 'Escribe un correo válido';
   return { errores, valores };
 }
-
-// ------valida el token del enlace y la contrasena nueva------
 export function validarRestablecer(datos = {}) {
   const errores = {};
   const valores = {
@@ -91,8 +72,6 @@ export function validarRestablecer(datos = {}) {
   if (typeof datos.confirmar === 'string' && datos.confirmar !== valores.contrasena) errores.confirmar = 'Las contraseñas no coinciden';
   return { errores, valores };
 }
-
-// ------valida un producto del menu------
 export function validarProducto(datos = {}) {
   const errores = {};
   const precio = typeof datos.precio === 'number' ? datos.precio : Number(String(datos.precio ?? '').replace(',', '.'));
@@ -121,8 +100,6 @@ export function validarProducto(datos = {}) {
   valores.imagenUrl = valores.imagenUrl || null;
   return { errores, valores };
 }
-
-// ------valida un cliente (el correo es opcional)------
 export function validarCliente(datos = {}) {
   const errores = {};
   const valores = {
@@ -136,8 +113,6 @@ export function validarCliente(datos = {}) {
   valores.correo = valores.correo || null;
   return { errores, valores };
 }
-
-// ------valida lo que el administrador puede cambiar de un usuario------
 export function validarEdicionUsuario(datos = {}) {
   const errores = {};
   const valores = {
@@ -150,21 +125,15 @@ export function validarEdicionUsuario(datos = {}) {
   if (!Object.values(ROLES).includes(valores.rol)) errores.rol = 'Elige un rol válido';
   return { errores, valores };
 }
-
-// ------convierte el id de la url a numero (null si no sirve)------
 export function leerId(valor) {
   const numero = Number(valor);
   return Number.isInteger(numero) && numero > 0 && numero < 2147483647 ? numero : null;
 }
-
-// ------filtro de estado: activos (por defecto), inactivos o todos------
 export function leerEstado(valor) {
   if (valor === 'inactivos') return false;
   if (valor === 'todos') return null;
   return true;
 }
-
-// ------prepara el texto de busqueda para usarlo con ilike------
 export function leerBusqueda(valor) {
   const texto = limpiarTexto(typeof valor === 'string' ? valor : '').slice(0, 60);
   if (!texto) return null;
@@ -177,8 +146,6 @@ export function leerFecha(valor, finDeDia = false) {
   const fecha = new Date(`${valor}T${finDeDia ? '23:59:59.999' : '00:00:00.000'}${DESFASE_ZONA}`);
   return Number.isNaN(fecha.getTime()) ? null : fecha;
 }
-
-// ------lee pagina y limite de la url con topes para que nadie pida 1 millon de filas------
 export function leerPaginacion(consulta = {}) {
   const limite = Math.min(Math.max(parseInt(consulta.limite, 10) || 20, 1), 100);
   const pagina = Math.max(parseInt(consulta.pagina, 10) || 1, 1);

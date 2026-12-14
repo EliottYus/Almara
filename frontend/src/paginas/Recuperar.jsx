@@ -1,12 +1,9 @@
-// ------pagina para pedir el enlace de recuperacion de contrasena------
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Campo } from '../componentes/comunes/Campo.jsx';
 import { Captcha } from '../componentes/comunes/Captcha.jsx';
 import { api } from '../servicios/api.js';
 import { hayErrores, limpiarTexto, validarCaptcha, validarRecuperacion } from '../utils/validaciones.js';
-
-// ------el usuario escribe su correo y el backend le manda un enlace de un solo uso------
 export function Recuperar() {
   const [correo, setCorreo] = useState('');
   const [captcha, setCaptcha] = useState(null);
@@ -15,8 +12,6 @@ export function Recuperar() {
   const [mensajeError, setMensajeError] = useState('');
   const [respuesta, setRespuesta] = useState(null);
   const [enviando, setEnviando] = useState(false);
-
-  // ------pide el enlace al backend------
   async function enviarFormulario(evento) {
     evento.preventDefault();
     if (enviando) return;

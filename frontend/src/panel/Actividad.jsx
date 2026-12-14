@@ -1,4 +1,3 @@
-// ------registro de actividad (solo administrador): usuario, ip, evento, navegador y fecha/hora------
 import { useState } from 'react';
 import { Campo, CampoSelect } from '../componentes/comunes/Campo.jsx';
 import { Cargando, ErrorCarga, Vacio } from '../componentes/comunes/Cargando.jsx';
@@ -9,13 +8,9 @@ import { EVENTOS } from '../utils/constantes.js';
 import { formatearFechaHora } from '../utils/formato.js';
 
 const POR_PAGINA = 15;
-
-// ------busca el texto y el color de un evento------
 function datosDeEvento(valor) {
   return EVENTOS.find((evento) => evento.valor === valor) || { texto: valor, clase: 'rol' };
 }
-
-// ------pagina del historial de accesos (solo se puede leer, no se borra)------
 export function Actividad() {
   const [usuario, setUsuario] = useState('');
   const [evento, setEvento] = useState('');
@@ -28,8 +23,6 @@ export function Actividad() {
     () => api.logs.listar({ usuario: usuarioRetrasado.trim(), evento, desde, hasta, pagina, limite: POR_PAGINA }),
     [usuarioRetrasado, evento, desde, hasta, pagina]
   );
-
-  // ------cambia un filtro y vuelve a la primera pagina------
   function cambiarFiltro(poner, valor) {
     poner(valor);
     setPagina(1);

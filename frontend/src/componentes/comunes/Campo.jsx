@@ -1,7 +1,4 @@
-// ------campos de formulario con etiqueta, ayuda y mensaje de error------
 import { useId, useState } from 'react';
-
-// ------input normal (si es de contrasena trae el boton para ver u ocultar)------
 export function Campo({ etiqueta, error, ayuda, tipo = 'text', className = '', ...resto }) {
   const id = useId();
   const [visible, setVisible] = useState(false);
@@ -33,8 +30,6 @@ export function Campo({ etiqueta, error, ayuda, tipo = 'text', className = '', .
     </div>
   );
 }
-
-// ------lista desplegable con la misma apariencia------
 export function CampoSelect({ etiqueta, error, opciones, className = '', ...resto }) {
   const id = useId();
 

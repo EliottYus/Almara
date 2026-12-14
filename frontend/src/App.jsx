@@ -1,4 +1,3 @@
-// ------lista de rutas de la app: publicas, de autenticacion y del panel------
 import { Route, Routes } from 'react-router-dom';
 import { RutaProtegida } from './componentes/comunes/RutaProtegida.jsx';
 import { Inicio } from './paginas/Inicio.jsx';
@@ -15,8 +14,6 @@ import { Productos } from './panel/Productos.jsx';
 import { Reportes } from './panel/Reportes.jsx';
 import { Usuarios } from './panel/Usuarios.jsx';
 import { ROLES } from './utils/constantes.js';
-
-// ------componente raiz: decide que pagina se ve segun la direccion------
 function App() {
   return (
     <div className="pagina">

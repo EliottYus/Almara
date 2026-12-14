@@ -1,10 +1,7 @@
-// ------conexion a postgres: un pool y dos funciones para hacer consultas------
 import pg from 'pg';
 import { config } from './entorno.js';
 
 const { Pool, types } = pg;
-
-// ------postgres devuelve bigint y numeric como texto, aqui los paso a numero------
 types.setTypeParser(20, (valor) => parseInt(valor, 10));
 types.setTypeParser(1700, (valor) => parseFloat(valor));
 
@@ -15,8 +12,6 @@ export const pool = new Pool({
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 20000,
 });
-
-// ------si una conexion inactiva se cae (neon las duerme) solo avisamos, no se cierra la api------
 pool.on('error', (error) => {
   console.error('[base de datos] conexion inactiva con error:', error.message);
 });
@@ -45,8 +40,6 @@ export async function conTransaccion(trabajo) {
     cliente.release();
   }
 }
-
-// ------cierra todas las conexiones (se usa al apagar el servidor)------
 export async function cerrarPool() {
   await pool.end();
 }

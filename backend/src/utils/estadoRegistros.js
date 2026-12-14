@@ -1,9 +1,6 @@
-// ------eliminacion logica: en vez de borrar la fila solo se cambia la columna activo------
 import { consultar } from '../config/baseDatos.js';
 
 const TABLAS_PERMITIDAS = new Set(['productos', 'clientes', 'usuarios']);
-
-// ------pone activo = true o false en un registro (devuelve false si no existe o ya estaba asi)------
 export async function cambiarEstadoRegistro(tabla, id, activo) {
   if (!TABLAS_PERMITIDAS.has(tabla)) throw new Error(`tabla no permitida: ${tabla}`);
   const { rows } = await consultar(

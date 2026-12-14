@@ -1,14 +1,8 @@
-// ------nivel de la contrasena: debil, intermedia o fuerte------
-// ------es una copia de backend/src/utils/seguridadcontrasena.js, si cambias una cambia la otra------
-
-// ------contrasenas muy comunes que siempre cuentan como debiles------
 const COMUNES = new Set([
   '12345678', '123456789', '1234567890', '11111111', '00000000', '12341234',
   'password', 'password1', 'contrasena', 'contrasena1', 'qwerty123', 'qwertyui',
   'abc12345', 'iloveyou', 'admin123', 'almara123', 'letmein1', 'bienvenido',
 ]);
-
-// ------revisa los 5 criterios y devuelve el nivel (debil, intermedia o fuerte)------
 export function evaluarContrasena(valor = '') {
   const texto = typeof valor === 'string' ? valor : '';
   const criterios = {
@@ -21,8 +15,6 @@ export function evaluarContrasena(valor = '') {
   const puntos = Object.values(criterios).filter(Boolean).length;
   const repetida = texto.length > 0 && /^(.)\1+$/.test(texto);
   const comun = COMUNES.has(texto.toLowerCase());
-
-  // ------menos de 3 criterios o muy comun = debil, 3 o 4 = intermedia, los 5 = fuerte------
   let nivel = 'debil';
   if (criterios.largo && !repetida && !comun) {
     if (puntos === 5) nivel = 'fuerte';
@@ -41,8 +33,6 @@ export function evaluarContrasena(valor = '') {
 
   return { nivel, puntos, criterios, faltantes };
 }
-
-// ------mensaje de error para una contrasena nueva (null si esta bien)------
 export function errorDeContrasena(contrasena) {
   if (!contrasena) return 'Escribe una contraseña';
   if (contrasena.length < 8) return 'La contraseña debe tener al menos 8 caracteres';

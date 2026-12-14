@@ -1,20 +1,13 @@
-// ------seccion del menu: trae los productos activos del backend y los filtra por categoria------
 import { useEffect, useState } from 'react';
 import { api } from '../../servicios/api.js';
 import { useDatos } from '../../hooks/useDatos.js';
 import { CATEGORIAS } from '../../utils/constantes.js';
 import { TarjetaProducto } from './TarjetaProducto.jsx';
-
-// ------segundos de espera antes de avisar que el servidor gratis esta despertando------
 const SEGUNDOS_AVISO_LENTO = 4;
-
-// ------menu publico (solo se ven los productos activos, el backend ya los filtra)------
 export function Menu() {
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todos');
   const [tardando, setTardando] = useState(false);
   const { datos: productos, cargando, error, recargar } = useDatos(() => api.productos.menu(), [], []);
-
-  // ------si tarda mucho se muestra un mensaje explicando el arranque del servidor------
   useEffect(() => {
     if (!cargando) return undefined;
     const espera = setTimeout(() => setTardando(true), SEGUNDOS_AVISO_LENTO * 1000);

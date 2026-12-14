@@ -1,4 +1,3 @@
-// ------reportes (solo administrador): graficos estadisticos con chart.js y descarga de pdf------
 import { useState } from 'react';
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, Filler, Legend, LinearScale, LineElement, PointElement, Tooltip } from 'chart.js';
 import { Bar, Doughnut, Line } from 'react-chartjs-2';
@@ -10,8 +9,6 @@ import { PALETA } from '../utils/constantes.js';
 import { formatearFechaHora } from '../utils/formato.js';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Tooltip);
-
-// ------opciones comunes: el eje vertical solo muestra numeros enteros------
 const OPCIONES_EJES = {
   responsive: true,
   maintainAspectRatio: false,
@@ -24,27 +21,19 @@ const OPCIONES_TORTA = {
   maintainAspectRatio: false,
   plugins: { legend: { position: 'bottom' } },
 };
-
-// ------los pdf que se pueden descargar------
 const PDFS = [
   { tipo: 'general', texto: 'PDF general' },
   { tipo: 'productos', texto: 'PDF de productos' },
   { tipo: 'clientes', texto: 'PDF de clientes' },
 ];
-
-// ------convierte 2026-12-13 en 13/12 para el eje del grafico------
 function etiquetaDeDia(dia) {
   const [, mes, numero] = dia.split('-');
   return `${numero}/${mes}`;
 }
-
-// ------pagina de reportes------
 export function Reportes() {
   const { avisar } = useAvisos();
   const [descargando, setDescargando] = useState('');
   const { datos, cargando, error, recargar } = useDatos(() => api.reportes.estadisticas(), []);
-
-  // ------pide el pdf al backend y lo descarga en el navegador------
   async function descargarPdf(tipo) {
     setDescargando(tipo);
     try {

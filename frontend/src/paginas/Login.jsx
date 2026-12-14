@@ -1,4 +1,3 @@
-// ------pagina de inicio de sesion: usuario, contrasena, captcha y bloqueo por intentos------
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Campo } from '../componentes/comunes/Campo.jsx';
@@ -6,8 +5,6 @@ import { Captcha } from '../componentes/comunes/Captcha.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { formatearSegundos } from '../utils/formato.js';
 import { hayErrores, limpiarTexto, validarCaptcha, validarLogin } from '../utils/validaciones.js';
-
-// ------formulario de login (si el backend bloquea la cuenta se muestra una cuenta regresiva)------
 export function Login() {
   const { usuario: usuarioActual, iniciarSesion, mensajeSesion, limpiarMensajeSesion } = useAuth();
   const navegar = useNavigate();
@@ -21,12 +18,8 @@ export function Login() {
   const [enviando, setEnviando] = useState(false);
   const [bloqueadoHasta, setBloqueadoHasta] = useState(null);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
-
-  // ------cuenta regresiva del bloqueo, se actualiza cada segundo------
   useEffect(() => {
     if (!bloqueadoHasta) return undefined;
-
-    // ------calcula cuantos segundos faltan y desbloquea el formulario al llegar a cero------
     const actualizar = () => {
       const restante = Math.ceil((bloqueadoHasta - Date.now()) / 1000);
       if (restante <= 0) {
@@ -42,11 +35,7 @@ export function Login() {
     const intervalo = setInterval(actualizar, 1000);
     return () => clearInterval(intervalo);
   }, [bloqueadoHasta]);
-
-  // ------si ya hay sesion no tiene sentido ver el login------
   if (usuarioActual) return <Navigate to="/panel" replace />;
-
-  // ------envia el formulario al backend------
   async function enviarFormulario(evento) {
     evento.preventDefault();
     if (bloqueadoHasta || enviando) return;
@@ -79,7 +68,6 @@ export function Login() {
         setMensajeError(error.message);
         setErrores(error.errores || {});
       }
-      // ------despues de cada intento se borra la contrasena y se pide un captcha nuevo------
       setContrasena('');
       setTextoCaptcha('');
       setCaptcha(null);

@@ -18,8 +18,6 @@ function revisarOrigen(origen, devolver) {
   if (!origen || config.corsOrigenes.includes(origen)) return devolver(null, true);
   return devolver(null, false);
 }
-
-// ------crea la app (esta separada de server.js para poder probarla sin abrir el puerto)------
 export function crearApp() {
   const app = express();
 
@@ -30,13 +28,9 @@ export function crearApp() {
   app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(cors({ origin: revisarOrigen }));
   app.use(express.json({ limit: '50kb' }));
-
-  // ------ruta para saber si la api esta viva (tambien sirve para despertarla en render)------
   app.get('/api/salud', (req, res) => {
     res.json({ ok: true, servicio: 'almara-api', hora: new Date().toISOString() });
   });
-
-  // ------la raiz manda a la documentacion------
   app.get('/', (req, res) => {
     res.redirect('/api/docs');
   });

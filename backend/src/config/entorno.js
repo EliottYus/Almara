@@ -1,20 +1,13 @@
-// ------aqui se lee el archivo .env y se arma un solo objeto config para todo el backend------
 import 'dotenv/config';
-
-// ------lee un numero del .env y si no existe usa el que le doy por defecto------
 function leerNumero(nombre, porDefecto) {
   const valor = Number(process.env[nombre]);
   return Number.isFinite(valor) && process.env[nombre] !== '' && process.env[nombre] !== undefined ? valor : porDefecto;
 }
-
-// ------lee un true o false del .env------
 function leerBooleano(nombre, porDefecto) {
   const valor = process.env[nombre];
   if (valor === undefined || valor === '') return porDefecto;
   return ['true', '1', 'si'].includes(String(valor).toLowerCase());
 }
-
-// ------lee una lista separada por comas (para los origenes de cors)------
 function leerLista(nombre, porDefecto) {
   const lista = String(process.env[nombre] || '')
     .split(',')
@@ -63,8 +56,6 @@ export const config = Object.freeze({
     smtpClave: process.env.SMTP_CLAVE || '',
   },
 });
-
-// ------revisa que lo indispensable este en el .env y si falta algo corta con un mensaje claro------
 export function validarConfiguracion() {
   const faltan = [];
   if (!config.databaseUrl) faltan.push('DATABASE_URL');

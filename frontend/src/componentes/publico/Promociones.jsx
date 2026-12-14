@@ -1,6 +1,3 @@
-// ------seccion de promociones (es contenido fijo, no sale de la base de datos)------
-
-// ------lista de promociones que se muestran------
 const PROMOCIONES = [
   {
     imagen: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600',
@@ -21,8 +18,6 @@ const PROMOCIONES = [
     ahora: 25,
   },
 ];
-
-// ------dibuja las tarjetas de promocion------
 export function Promociones() {
   return (
     <section className="promociones-section" id="promociones">

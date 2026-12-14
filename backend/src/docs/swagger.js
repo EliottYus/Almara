@@ -1,36 +1,22 @@
 // ------documentacion de la api en formato openapi 3 (se ve con swagger ui en /api/docs)------
-
-// ------apunta a un esquema que esta mas abajo en components------
 function ref(nombre) {
   return { $ref: `#/components/schemas/${nombre}` };
 }
-
-// ------apunta a una respuesta comun (401, 403, 404, 422)------
 function respuestaComun(nombre) {
   return { $ref: `#/components/responses/${nombre}` };
 }
-
-// ------cuerpo de la peticion en json------
 function cuerpo(nombreEsquema) {
   return { required: true, content: { 'application/json': { schema: ref(nombreEsquema) } } };
 }
-
-// ------respuesta con json (o sin cuerpo si no le paso esquema)------
 function respuesta(descripcion, esquema) {
   if (!esquema) return { description: descripcion };
   return { description: descripcion, content: { 'application/json': { schema: esquema } } };
 }
-
-// ------parametro :id de la url------
 const PARAMETRO_ID = { name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } };
-
-// ------filtros de estado y busqueda que usan varios listados------
 const PARAMETROS_LISTA = [
   { name: 'estado', in: 'query', description: 'activos (por defecto), inactivos o todos', schema: { type: 'string', enum: ['activos', 'inactivos', 'todos'] } },
   { name: 'q', in: 'query', description: 'texto a buscar', schema: { type: 'string' } },
 ];
-
-// ------arma una operacion (get, post...) sin repetir el mismo codigo en cada ruta------
 function operacion({ tag, resumen, descripcion, protegida = false, parametros = [], entrada, respuestas }) {
   const resultado = { tags: [tag], summary: resumen, responses: respuestas };
   if (descripcion) resultado.description = descripcion;

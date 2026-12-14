@@ -1,12 +1,9 @@
-// ------pagina donde se escribe la contrasena nueva (llega con ?token= desde el correo)------
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Campo } from '../componentes/comunes/Campo.jsx';
 import { MedidorContrasena } from '../componentes/comunes/MedidorContrasena.jsx';
 import { api } from '../servicios/api.js';
 import { hayErrores, validarNuevaClave } from '../utils/validaciones.js';
-
-// ------cambia la contrasena usando el token del enlace------
 export function Restablecer() {
   const [parametros] = useSearchParams();
   const token = parametros.get('token') || '';
@@ -17,8 +14,6 @@ export function Restablecer() {
   const [mensajeError, setMensajeError] = useState('');
   const [listo, setListo] = useState('');
   const [enviando, setEnviando] = useState(false);
-
-  // ------envia la contrasena nueva al backend------
   async function enviarFormulario(evento) {
     evento.preventDefault();
     if (enviando) return;

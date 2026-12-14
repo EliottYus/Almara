@@ -1,7 +1,4 @@
-// ------hook para traer datos del backend con estado de carga y error------
 import { useCallback, useEffect, useRef, useState } from 'react';
-
-// ------ejecuta el cargador cada vez que cambian las dependencias------
 export function useDatos(cargador, dependencias = [], valorInicial = null) {
   const [datos, setDatos] = useState(valorInicial);
   const [cargando, setCargando] = useState(true);
@@ -29,8 +26,6 @@ export function useDatos(cargador, dependencias = [], valorInicial = null) {
       vigente = false;
     };
   }, [...dependencias, version]);
-
-  // ------vuelve a pedir los datos (se usa despues de guardar o desactivar algo)------
   const recargar = useCallback(() => setVersion((numero) => numero + 1), []);
 
   return { datos, cargando, error, recargar, setDatos };

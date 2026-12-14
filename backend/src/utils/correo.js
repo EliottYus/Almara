@@ -1,7 +1,4 @@
-// ------envio de correos: brevo por http (sirve en render gratis), smtp, o solo consola si no hay nada configurado------
 import { config } from '../config/entorno.js';
-
-// ------cambia los caracteres especiales para poder meter texto del usuario dentro del html------
 function escaparHtml(texto) {
   return String(texto)
     .replace(/&/g, '&amp;')
@@ -9,8 +6,6 @@ function escaparHtml(texto) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
-
-// ------arma el asunto y el cuerpo del correo de recuperar contrasena------
 function armarCorreoRecuperacion({ nombre, enlace, minutos }) {
   const asunto = 'Recupera tu contraseña de Almara';
   const texto = `Hola ${nombre}, recibimos una solicitud para cambiar tu contraseña. Entra a este enlace (dura ${minutos} minutos): ${enlace} . Si no fuiste tú, ignora este mensaje.`;
@@ -69,8 +64,6 @@ async function enviarPorSmtp({ para, asunto, texto, html }) {
     html,
   });
 }
-
-// ------elige como mandar el correo segun lo que haya en el .env------
 export async function enviarCorreo(datos) {
   if (config.correo.brevoKey && config.correo.remitente) {
     await enviarPorBrevo(datos);
@@ -83,8 +76,6 @@ export async function enviarCorreo(datos) {
   console.log(`[correo] no hay proveedor configurado, asi se veria el mensaje para ${datos.para}:\n${datos.texto}`);
   return 'consola';
 }
-
-// ------manda el correo con el enlace para restablecer la contrasena------
 export async function enviarCorreoRecuperacion({ para, nombre, enlace }) {
   const contenido = armarCorreoRecuperacion({ nombre, enlace, minutos: config.minutosTokenRecuperacion });
   return enviarCorreo({ para, nombrePara: nombre, ...contenido });

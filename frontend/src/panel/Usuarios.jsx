@@ -1,4 +1,3 @@
-// ------panel de usuarios (solo administrador): cambiar rol, desactivar, reactivar y desbloquear------
 import { useState } from 'react';
 import { Campo, CampoSelect } from '../componentes/comunes/Campo.jsx';
 import { Cargando, ErrorCarga, Vacio } from '../componentes/comunes/Cargando.jsx';
@@ -11,8 +10,6 @@ import { api } from '../servicios/api.js';
 import { NOMBRE_ROL, ROLES } from '../utils/constantes.js';
 import { formatearSegundos } from '../utils/formato.js';
 import { hayErrores, limpiarTexto, validarUsuario } from '../utils/validaciones.js';
-
-// ------pagina completa de usuarios------
 export function Usuarios() {
   const { usuario: yo } = useAuth();
   const { avisar } = useAvisos();
@@ -32,28 +29,20 @@ export function Usuarios() {
     [estado, busquedaRetrasada],
     []
   );
-
-  // ------guarda lo que se escribe en un campo y borra su error------
   function cambiarCampo(nombre, valor) {
     setCampos((anteriores) => ({ ...anteriores, [nombre]: valor }));
     setErrores((anteriores) => ({ ...anteriores, [nombre]: undefined }));
   }
-
-  // ------cierra el formulario de edicion------
   function cancelarEdicion() {
     setEditando(null);
     setErrores({});
   }
-
-  // ------abre el formulario con los datos del usuario------
   function prepararEdicion(usuario) {
     setEditando(usuario.id);
     setCampos({ nombre: usuario.nombre, correo: usuario.correo, rol: usuario.rol });
     setErrores({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  // ------guarda los cambios de nombre, correo o rol------
   async function guardarUsuario(evento) {
     evento.preventDefault();
     if (guardando) return;
@@ -79,8 +68,6 @@ export function Usuarios() {
       setGuardando(false);
     }
   }
-
-  // ------quita el bloqueo por intentos fallidos de un usuario------
   async function desbloquear(usuario) {
     try {
       const respuesta = await api.usuarios.desbloquear(usuario.id);
@@ -90,8 +77,6 @@ export function Usuarios() {
       avisar(falla.message, 'error');
     }
   }
-
-  // ------desactiva o reactiva el usuario que se confirmo en la ventana------
   async function confirmarCambio() {
     if (!pendiente) return;
     setProcesando(true);

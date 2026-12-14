@@ -1,6 +1,3 @@
-// ------indicador de carga y mensaje de lista vacia------
-
-// ------rueda con texto mientras se espera al servidor------
 export function Cargando({ texto = 'Cargando...' }) {
   return (
     <div className="cargando" role="status">
@@ -9,13 +6,9 @@ export function Cargando({ texto = 'Cargando...' }) {
     </div>
   );
 }
-
-// ------mensaje cuando no hay nada que mostrar------
 export function Vacio({ texto }) {
   return <p className="vacio">{texto}</p>;
 }
-
-// ------mensaje de error con boton para reintentar------
 export function ErrorCarga({ mensaje, alReintentar }) {
   return (
     <div className="mensaje error">

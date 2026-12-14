@@ -1,4 +1,3 @@
-// ------panel de productos: agregar al menu, editar, desactivar y reactivar (eliminacion logica)------
 import { useState } from 'react';
 import { Campo, CampoSelect } from '../componentes/comunes/Campo.jsx';
 import { Cargando, ErrorCarga, Vacio } from '../componentes/comunes/Cargando.jsx';
@@ -13,8 +12,6 @@ import { formatearPrecio, imagenDeProducto } from '../utils/formato.js';
 import { hayErrores, limpiarTexto, validarProducto } from '../utils/validaciones.js';
 
 const FORMULARIO_VACIO = { nombre: '', categoria: 'Pasteles', precio: '', descripcion: '', imagenUrl: '' };
-
-// ------pagina completa de productos------
 export function Productos() {
   const { esAdmin } = useAuth();
   const { avisar } = useAvisos();
@@ -35,21 +32,15 @@ export function Productos() {
     [estado, categoria, busquedaRetrasada],
     []
   );
-
-  // ------guarda lo que se escribe en un campo y borra su error------
   function cambiarCampo(nombre, valor) {
     setCampos((anteriores) => ({ ...anteriores, [nombre]: valor }));
     setErrores((anteriores) => ({ ...anteriores, [nombre]: undefined }));
   }
-
-  // ------deja el formulario limpio y en modo "agregar"------
   function limpiarFormulario() {
     setEditando(null);
     setCampos(FORMULARIO_VACIO);
     setErrores({});
   }
-
-  // ------agregar producto al menu (si estamos editando, guarda los cambios)------
   async function guardarProducto(evento) {
     evento.preventDefault();
     if (guardando) return;
@@ -84,8 +75,6 @@ export function Productos() {
       setGuardando(false);
     }
   }
-
-  // ------carga un producto en el formulario para editarlo------
   function prepararEdicion(producto) {
     setEditando(producto.id);
     setCampos({
@@ -98,8 +87,6 @@ export function Productos() {
     setErrores({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  // ------desactiva o reactiva el producto que se confirmo en la ventana------
   async function confirmarCambio() {
     if (!pendiente) return;
     setProcesando(true);

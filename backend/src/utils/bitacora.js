@@ -1,7 +1,4 @@
-// ------bitacora: guarda cada evento de acceso (ingreso, salida, fallos) en la tabla logs_acceso------
 import { consultar } from '../config/baseDatos.js';
-
-// ------guarda un evento, si falla solo avisa en consola para no tumbar el login------
 export async function registrarEvento({
   usuarioId = null,
   usuario,

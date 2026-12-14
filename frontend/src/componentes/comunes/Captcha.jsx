@@ -1,11 +1,7 @@
-// ------captcha de imagen: pide la imagen al backend y deja escribir el texto------
 import { useCallback, useEffect } from 'react';
 import { api } from '../../servicios/api.js';
 import { Campo } from './Campo.jsx';
-
-// ------el formulario guarda el captcha, si lo pone en null se pide uno nuevo------
 export function Captcha({ captcha, alCargar, texto, alEscribir, error }) {
-  // ------pide un captcha nuevo y lo entrega al formulario------
   const cargar = useCallback(async () => {
     try {
       const respuesta = await api.captcha();
@@ -14,8 +10,6 @@ export function Captcha({ captcha, alCargar, texto, alEscribir, error }) {
       alCargar({ activo: true, id: '', svg: '', fallo: true });
     }
   }, [alCargar]);
-
-  // ------la primera vez se carga solo------
   useEffect(() => {
     if (captcha === null) cargar();
   }, [captcha, cargar]);

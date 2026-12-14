@@ -1,21 +1,14 @@
-// ------estructura del panel: encabezado, menu lateral y la pagina que toque------
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { NOMBRE_ROL } from '../utils/constantes.js';
-
-// ------clase del enlace del menu lateral (marca el que esta abierto)------
 function claseMenu({ isActive }) {
   return isActive ? 'menu-admin activo' : 'menu-admin';
 }
-
-// ------el menu muestra solo lo que el rol puede usar------
 export function LayoutPanel() {
   const { usuario, esAdmin, cerrarSesion } = useAuth();
   const navegar = useNavigate();
   const [saliendo, setSaliendo] = useState(false);
-
-  // ------cierra la sesion y vuelve a la pagina publica------
   async function salir() {
     setSaliendo(true);
     await cerrarSesion('manual');

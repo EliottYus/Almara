@@ -1,10 +1,7 @@
-// ------inicio del panel: tarjetas con los numeros principales------
 import { Cargando, ErrorCarga } from '../componentes/comunes/Cargando.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useDatos } from '../hooks/useDatos.js';
 import { api } from '../servicios/api.js';
-
-// ------una tarjeta con icono, numero y texto------
 function Tarjeta({ icono, numero, texto }) {
   return (
     <div className="estadistica-card">
@@ -14,8 +11,6 @@ function Tarjeta({ icono, numero, texto }) {
     </div>
   );
 }
-
-// ------pide el resumen al backend y lo dibuja------
 export function Dashboard() {
   const { usuario, esAdmin } = useAuth();
   const { datos: resumen, cargando, error, recargar } = useDatos(() => api.reportes.resumen(), []);

@@ -1,7 +1,4 @@
-// ------portada de la pagina publica------
 import { irASeccion } from './Navbar.jsx';
-
-// ------titulo grande con foto y botones------
 export function Hero() {
   return (
     <section className="hero" id="inicio">

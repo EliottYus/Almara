@@ -1,12 +1,7 @@
-// ------aqui terminan todos los errores y se convierten en una respuesta json------
 import { ErrorApi } from '../utils/errores.js';
-
-// ------si ninguna ruta coincidio responde 404------
 export function rutaNoEncontrada(req, res, next) {
   next(new ErrorApi(404, `No existe la ruta ${req.method} ${req.originalUrl}`));
 }
-
-// ------respuesta final de error (los errores raros solo muestran un mensaje generico y el detalle va a la consola)------
 export function manejadorErrores(error, req, res, next) {
   if (res.headersSent) return next(error);
 

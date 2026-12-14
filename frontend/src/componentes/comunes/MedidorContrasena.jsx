@@ -1,4 +1,3 @@
-// ------medidor que muestra si la contrasena es debil, intermedia o fuerte------
 import { evaluarContrasena } from '../../utils/contrasena.js';
 
 const TEXTOS = { debil: 'Débil', intermedia: 'Intermedia', fuerte: 'Fuerte' };
@@ -10,8 +9,6 @@ const REQUISITOS = [
   ['numero', 'Un número'],
   ['simbolo', 'Un símbolo'],
 ];
-
-// ------se dibuja mientras la persona escribe la contrasena------
 export function MedidorContrasena({ contrasena }) {
   if (!contrasena) return null;
   const { nivel, criterios } = evaluarContrasena(contrasena);

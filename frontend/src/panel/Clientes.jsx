@@ -1,4 +1,3 @@
-// ------panel de clientes: registrar, editar, desactivar y reactivar (eliminacion logica)------
 import { useState } from 'react';
 import { Campo, CampoSelect } from '../componentes/comunes/Campo.jsx';
 import { Cargando, ErrorCarga, Vacio } from '../componentes/comunes/Cargando.jsx';
@@ -11,8 +10,6 @@ import { api } from '../servicios/api.js';
 import { hayErrores, limpiarTexto, validarCliente } from '../utils/validaciones.js';
 
 const FORMULARIO_VACIO = { nombre: '', telefono: '', correo: '' };
-
-// ------pagina completa de clientes------
 export function Clientes() {
   const { esAdmin } = useAuth();
   const { avisar } = useAvisos();
@@ -32,21 +29,15 @@ export function Clientes() {
     [estado, busquedaRetrasada],
     []
   );
-
-  // ------guarda lo que se escribe en un campo y borra su error------
   function cambiarCampo(nombre, valor) {
     setCampos((anteriores) => ({ ...anteriores, [nombre]: valor }));
     setErrores((anteriores) => ({ ...anteriores, [nombre]: undefined }));
   }
-
-  // ------deja el formulario limpio y en modo "registrar"------
   function limpiarFormulario() {
     setEditando(null);
     setCampos(FORMULARIO_VACIO);
     setErrores({});
   }
-
-  // ------registra un cliente nuevo (o guarda los cambios si se esta editando)------
   async function guardarCliente(evento) {
     evento.preventDefault();
     if (guardando) return;
@@ -79,16 +70,12 @@ export function Clientes() {
       setGuardando(false);
     }
   }
-
-  // ------carga un cliente en el formulario para editarlo------
   function prepararEdicion(cliente) {
     setEditando(cliente.id);
     setCampos({ nombre: cliente.nombre, telefono: cliente.telefono, correo: cliente.correo || '' });
     setErrores({});
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  // ------desactiva o reactiva el cliente que se confirmo en la ventana------
   async function confirmarCambio() {
     if (!pendiente) return;
     setProcesando(true);

@@ -1,12 +1,7 @@
-// ------ventana para confirmar una accion (desactivar, reactivar, etc)------
 import { useEffect } from 'react';
-
-// ------si no esta abierta no se dibuja nada------
 export function ModalConfirmar({ abierto, titulo, texto, textoBoton = 'Confirmar', peligro = false, ocupado = false, alConfirmar, alCancelar }) {
-  // ------escape cierra la ventana------
   useEffect(() => {
     if (!abierto) return undefined;
-    // ------revisa si la tecla fue escape------
     const alTeclear = (evento) => {
       if (evento.key === 'Escape' && !ocupado) alCancelar();
     };

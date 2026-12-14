@@ -1,4 +1,3 @@
-// ------reportes: numeros del panel, datos para los graficos y reportes en pdf (pdfkit)------
 import PDFDocument from 'pdfkit';
 import { consultar } from '../config/baseDatos.js';
 import { CATEGORIAS, EVENTOS, ZONA_HORARIA } from '../config/constantes.js';
@@ -13,12 +12,6 @@ const COLORES = {
   claro: '#fdf2f6',
   fondoBarra: '#f8e8ef',
 };
-
-// ------------------------------------------------------------------------------------------
-// ------parte 1: consultas a la base------
-// ------------------------------------------------------------------------------------------
-
-// ------cuenta productos, clientes y usuarios (activos y total)------
 async function obtenerResumen() {
   const { rows } = await consultar(`select
     (select count(*)::int from productos) as "totalProductos",
@@ -44,8 +37,6 @@ function ultimosDias(cantidad) {
   }
   return dias;
 }
-
-// ------junta todo lo que necesitan los graficos y el pdf general------
 async function obtenerEstadisticas() {
   const resumen = await obtenerResumen();
 
@@ -72,32 +63,18 @@ async function obtenerEstadisticas() {
     ingresosPorDia,
   };
 }
-
-// ------get /reportes/resumen: numeros de las tarjetas del panel (cualquier usuario con sesion)------
 export async function resumenPanel(req, res) {
   res.json(await obtenerResumen());
 }
-
-// ------get /reportes/estadisticas: datos de los graficos (solo administrador)------
 export async function estadisticas(req, res) {
   res.json(await obtenerEstadisticas());
 }
-
-// ------------------------------------------------------------------------------------------
-// ------parte 2: funciones para dibujar el pdf------
-// ------------------------------------------------------------------------------------------
-
-// ------el pdf usa fuente estandar, por eso cambio los caracteres raros (emojis) por ?------
 function limpiarParaPdf(valor) {
   return String(valor ?? '').replace(/[^\x20-\x7E\xA0-\xFF]/g, '?');
 }
-
-// ------fecha y hora con formato de bolivia------
 function formatearFechaHora(fecha) {
   return new Date(fecha).toLocaleString('es-BO', { timeZone: ZONA_HORARIA });
 }
-
-// ------corta el texto con ... si no entra en el ancho de la celda------
 function ajustarTexto(doc, texto, ancho) {
   let resultado = limpiarParaPdf(texto);
   if (doc.widthOfString(resultado) <= ancho) return resultado;
@@ -106,8 +83,6 @@ function ajustarTexto(doc, texto, ancho) {
   }
   return `${resultado}...`;
 }
-
-// ------si no queda espacio en la hoja pasa a una pagina nueva------
 function asegurarEspacio(doc, alto) {
   if (doc.y + alto > doc.page.height - doc.page.margins.bottom) {
     doc.addPage();
@@ -117,8 +92,6 @@ function asegurarEspacio(doc, alto) {
   }
   return false;
 }
-
-// ------franja rosa de arriba con el nombre del negocio, el titulo y la fecha------
 function dibujarEncabezado(doc, titulo) {
   doc.rect(0, 0, doc.page.width, 78).fill(COLORES.rosa);
   doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(22).text('Almara', MARGEN, 20, { lineBreak: false });
@@ -132,8 +105,6 @@ function dibujarEncabezado(doc, titulo) {
   doc.x = MARGEN;
   doc.y = 100;
 }
-
-// ------titulo de una seccion dentro del pdf------
 function dibujarSubtitulo(doc, texto) {
   asegurarEspacio(doc, 60);
   const y = doc.y;
@@ -141,8 +112,6 @@ function dibujarSubtitulo(doc, texto) {
   doc.x = MARGEN;
   doc.y = y + 24;
 }
-
-// ------cajitas con un numero grande y su titulo------
 function dibujarTarjetas(doc, tarjetas) {
   const separacion = 10;
   const alto = 58;
@@ -157,8 +126,6 @@ function dibujarTarjetas(doc, tarjetas) {
   doc.x = MARGEN;
   doc.y = y + alto + 20;
 }
-
-// ------grafico de barras horizontales hecho con rectangulos------
 function dibujarBarras(doc, datos) {
   const maximo = Math.max(1, ...datos.map((dato) => dato.total));
   const xBarra = MARGEN + 110;
@@ -177,14 +144,10 @@ function dibujarBarras(doc, datos) {
   });
   doc.y += 8;
 }
-
-// ------tabla con encabezado que se repite en cada pagina------
 function dibujarTabla(doc, columnas, filas) {
   const altoFila = 22;
   const anchoTotal = columnas.reduce((suma, columna) => suma + columna.ancho, 0);
   let y = doc.y;
-
-  // ------dibuja la fila de titulos------
   function dibujarCabecera() {
     doc.rect(MARGEN, y, anchoTotal, altoFila).fill(COLORES.rosa);
     doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(9);
@@ -239,12 +202,6 @@ function agregarNumerosDePagina(doc) {
     doc.page.margins.bottom = margenAbajo;
   }
 }
-
-// ------------------------------------------------------------------------------------------
-// ------parte 3: los 3 reportes en pdf------
-// ------------------------------------------------------------------------------------------
-
-// ------reporte general: tarjetas, barras por categoria e ingresos de los ultimos 7 dias------
 async function armarReporteGeneral(doc) {
   const datos = await obtenerEstadisticas();
   const r = datos.resumen;
@@ -263,8 +220,6 @@ async function armarReporteGeneral(doc) {
   dibujarSubtitulo(doc, 'Ingresos al sistema en los últimos 7 días');
   dibujarBarras(doc, datos.ingresosPorDia.map((fila) => ({ etiqueta: fila.dia, total: fila.total })));
 }
-
-// ------reporte de productos: tabla con todos (activos e inactivos)------
 async function armarReporteProductos(doc) {
   const { rows } = await consultar(
     'select nombre, categoria, precio, activo, actualizado_en from productos order by activo desc, categoria, nombre',
@@ -283,8 +238,6 @@ async function armarReporteProductos(doc) {
     rows.map((p) => [p.nombre, p.categoria, `Bs. ${Number(p.precio).toFixed(2)}`, p.activo ? 'Activo' : 'Inactivo', formatearFechaHora(p.actualizado_en)]),
   );
 }
-
-// ------reporte de clientes: tabla con todos (activos e inactivos)------
 async function armarReporteClientes(doc) {
   const { rows } = await consultar(
     'select nombre, telefono, correo, activo from clientes order by activo desc, nombre',
@@ -308,13 +261,9 @@ const ARMADORES = {
   productos: armarReporteProductos,
   clientes: armarReporteClientes,
 };
-
-// ------get /reportes/pdf?tipo=general|productos|clientes: arma el pdf y lo manda como descarga------
 export async function generarPdf(req, res) {
   const tipo = Object.hasOwn(ARMADORES, req.query.tipo) ? req.query.tipo : 'general';
   const doc = new PDFDocument({ size: 'A4', margin: MARGEN, bufferPages: true, info: { Title: `Reporte ${tipo} - Almara`, Author: 'Almara' } });
-
-  // ------primero se dibuja todo y recien despues se conecta a la respuesta, asi si falla algo todavia se puede mandar un error json------
   await ARMADORES[tipo](doc);
   agregarNumerosDePagina(doc);
 

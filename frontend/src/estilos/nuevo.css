@@ -1,12 +1,7 @@
-/* ------estilos nuevos del proyecto: formularios, avisos, modal, tablas y graficos------ */
-
-/* ------la pagina ya no corta el contenido en vertical------ */
 .pagina {
   overflow: visible;
   overflow-x: clip;
 }
-
-/* ------campos de formulario con etiqueta y mensaje de error------ */
 .campo {
   display: flex;
   flex-direction: column;
@@ -56,8 +51,6 @@
   color: #a88c98;
   font-size: 12px;
 }
-
-/* ------campo de contrasena con boton para ver u ocultar------ */
 .campo-clave {
   position: relative;
   display: flex;
@@ -84,8 +77,6 @@
 .ver-clave:hover {
   background: #fce6ef;
 }
-
-/* ------captcha------ */
 .captcha-caja {
   background: #fff5f8;
   border: 1px solid #f0d5e1;
@@ -128,8 +119,6 @@
 .captcha-recargar:hover {
   background: #f7d3e2;
 }
-
-/* ------medidor de fuerza de contrasena------ */
 .medidor {
   display: flex;
   flex-direction: column;
@@ -186,8 +175,6 @@
 .medidor-lista .cumple {
   color: #479b72;
 }
-
-/* ------avisos que aparecen arriba a la derecha------ */
 .avisos {
   position: fixed;
   top: 16px;
@@ -223,8 +210,6 @@
   font-size: 16px;
   line-height: 1;
 }
-
-/* ------ventana de confirmacion------ */
 .modal-fondo {
   position: fixed;
   inset: 0;
@@ -261,8 +246,6 @@
   justify-content: flex-end;
   flex-wrap: wrap;
 }
-
-/* ------botones del proyecto------ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -313,8 +296,6 @@
 .btn.ancho {
   width: 100%;
 }
-
-/* ------formularios dentro de la tarjeta de login (mas especifico que el original)------ */
 .login-card form .btn {
   padding: 13px;
   border-radius: 20px;
@@ -358,8 +339,6 @@
 .volver-btn:hover {
   text-decoration: underline;
 }
-
-/* ------mensajes de estado dentro de los formularios------ */
 .mensaje {
   padding: 11px 13px;
   border-radius: 12px;
@@ -392,8 +371,6 @@
   text-decoration: underline;
   word-break: break-all;
 }
-
-/* ------insignias de estado------ */
 .insignia {
   display: inline-block;
   padding: 3px 10px;
@@ -407,8 +384,6 @@
 .insignia.off { background: #fde5ea; color: #b5476a; }
 .insignia.rol { background: #ece3f6; color: #7b5ea0; }
 .insignia.aviso { background: #fff1d9; color: #9a6c1d; }
-
-/* ------barra de filtros del panel------ */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -427,8 +402,6 @@
   padding: 10px 12px;
   font-size: 14px;
 }
-
-/* ------paginacion de la tabla de actividad------ */
 .paginacion {
   display: flex;
   align-items: center;
@@ -439,8 +412,6 @@
   font-size: 14px;
   flex-wrap: wrap;
 }
-
-/* ------tablas del panel------ */
 .tabla-contenedor td .btn + .btn {
   margin-left: 6px;
 }
@@ -460,8 +431,6 @@
   object-fit: cover;
   background: #f4e8ed;
 }
-
-/* ------formulario del panel con dos columnas en pantallas grandes------ */
 .admin-form.ancho {
   max-width: none;
   margin: 0 0 24px;
@@ -478,8 +447,6 @@
   gap: 10px;
   flex-wrap: wrap;
 }
-
-/* ------encabezado y estructura del panel------ */
 .admin-ancho {
   max-width: 1200px;
   margin: 0 auto;
@@ -511,8 +478,6 @@
   color: #bd7793;
   font-weight: bold;
 }
-
-/* ------graficos------ */
 .graficos-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -549,8 +514,6 @@
   gap: 10px;
   margin: 14px 0 6px;
 }
-
-/* ------estados de carga y vacio------ */
 .cargando {
   display: flex;
   align-items: center;
@@ -580,16 +543,12 @@
   color: #a88c98;
   padding: 24px;
 }
-
-/* ------menu publico: mensaje de carga y de error------ */
 .menu-estado {
   text-align: center;
   color: #a88c98;
   margin: 30px auto;
   max-width: 480px;
 }
-
-/* ------pagina 404------ */
 .pagina-simple {
   min-height: 100vh;
   display: flex;
@@ -602,8 +561,6 @@
   text-align: center;
   padding: 20px;
 }
-
-/* ------adaptacion a celulares------ */
 @media (max-width: 700px) {
   .graficos-grid {
     grid-template-columns: 1fr;

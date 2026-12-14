@@ -1,15 +1,10 @@
-// ------barra de arriba de la pagina publica------
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
-
-// ------con hashrouter los enlaces #menu no funcionan, por eso se baja a la seccion con codigo------
 export function irASeccion(evento, id) {
   evento.preventDefault();
   const seccion = document.getElementById(id);
   if (seccion) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-
-// ------menu principal con acceso al login o al panel------
 export function Navbar() {
   const { usuario } = useAuth();
 

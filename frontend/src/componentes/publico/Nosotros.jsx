@@ -1,6 +1,3 @@
-// ------seccion "nosotros" de la pagina publica------
-
-// ------texto sobre la pasteleria------
 export function Nosotros() {
   return (
     <section className="nosotros" id="nosotros">

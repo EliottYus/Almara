@@ -1,4 +1,3 @@
-// ------pagina para crear una cuenta de empleado (con medidor de contrasena y captcha)------
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Campo } from '../componentes/comunes/Campo.jsx';
@@ -8,8 +7,6 @@ import { api } from '../servicios/api.js';
 import { hayErrores, limpiarTexto, validarCaptcha, validarRegistro } from '../utils/validaciones.js';
 
 const FORMULARIO_VACIO = { nombre: '', usuario: '', correo: '', contrasena: '', confirmar: '' };
-
-// ------formulario de registro: la contrasena debil no se acepta------
 export function Registro() {
   const [campos, setCampos] = useState(FORMULARIO_VACIO);
   const [captcha, setCaptcha] = useState(null);
@@ -18,14 +15,10 @@ export function Registro() {
   const [mensajeError, setMensajeError] = useState('');
   const [resultado, setResultado] = useState(null);
   const [enviando, setEnviando] = useState(false);
-
-  // ------guarda lo que se escribe en un campo y borra su error------
   function cambiarCampo(nombre, valor) {
     setCampos((anteriores) => ({ ...anteriores, [nombre]: valor }));
     setErrores((anteriores) => ({ ...anteriores, [nombre]: undefined }));
   }
-
-  // ------envia el registro al backend------
   async function enviarFormulario(evento) {
     evento.preventDefault();
     if (enviando) return;

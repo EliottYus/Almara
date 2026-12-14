@@ -1,7 +1,4 @@
-// ------tarjeta de un producto del menu------
 import { formatearPrecio, imagenDeProducto } from '../../utils/formato.js';
-
-// ------muestra foto, nombre, descripcion, precio y categoria------
 export function TarjetaProducto({ producto }) {
   return (
     <article className="producto-card">

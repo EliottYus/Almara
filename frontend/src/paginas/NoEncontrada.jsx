@@ -1,7 +1,4 @@
-// ------pagina que sale cuando la direccion no existe------
 import { Link } from 'react-router-dom';
-
-// ------mensaje simple con enlace para volver------
 export function NoEncontrada() {
   return (
     <section className="pagina-simple">

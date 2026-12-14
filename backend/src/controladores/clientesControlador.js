@@ -1,20 +1,13 @@
-// ------controlador de clientes: crud con eliminacion logica (columna activo)------
 import { consultar } from '../config/baseDatos.js';
 import { ErrorApi } from '../utils/errores.js';
 import { hayErrores, leerBusqueda, leerEstado, leerId, validarCliente } from '../utils/validaciones.js';
 import { cambiarEstadoRegistro } from '../utils/estadoRegistros.js';
-
-// ------columnas que se devuelven siempre------
 const COLUMNAS = `id, nombre, telefono, correo, activo, creado_en as "creadoEn", actualizado_en as "actualizadoEn"`;
-
-// ------lee el :id de la url o corta con 400------
 function exigirId(req) {
   const id = leerId(req.params.id);
   if (!id) throw new ErrorApi(400, 'El id del cliente no es válido');
   return id;
 }
-
-// ------get /clientes: lista con filtro de estado y buscador------
 export async function listarClientes(req, res) {
   const activo = leerEstado(req.query.estado);
   const busqueda = leerBusqueda(req.query.q);
@@ -27,8 +20,6 @@ export async function listarClientes(req, res) {
   );
   res.json(rows);
 }
-
-// ------post /clientes: registra un cliente nuevo------
 export async function crearCliente(req, res) {
   const { errores, valores } = validarCliente(req.body ?? {});
   if (hayErrores(errores)) throw new ErrorApi(422, 'Revisa los campos del formulario', { errores });
@@ -41,8 +32,6 @@ export async function crearCliente(req, res) {
   );
   res.status(201).json(rows[0]);
 }
-
-// ------put /clientes/:id: edita un cliente------
 export async function editarCliente(req, res) {
   const id = exigirId(req);
   const { errores, valores } = validarCliente(req.body ?? {});
@@ -57,16 +46,12 @@ export async function editarCliente(req, res) {
   if (rows.length === 0) throw new ErrorApi(404, 'No existe ese cliente');
   res.json(rows[0]);
 }
-
-// ------delete /clientes/:id: eliminacion logica (activo = false)------
 export async function desactivarCliente(req, res) {
   const id = exigirId(req);
   const cambio = await cambiarEstadoRegistro('clientes', id, false);
   if (!cambio) throw new ErrorApi(404, 'El cliente no existe o ya estaba desactivado');
   res.json({ mensaje: 'Cliente desactivado' });
 }
-
-// ------patch /clientes/:id/restaurar: vuelve a activar al cliente------
 export async function restaurarCliente(req, res) {
   const id = exigirId(req);
   const cambio = await cambiarEstadoRegistro('clientes', id, true);
