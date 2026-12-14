@@ -1,0 +1,17 @@
+# ------dependencias------
+node_modules/
+
+# ------claves y datos privados (nunca se suben)------
+.env
+.env.local
+.env.*.local
+
+# ------resultado de compilar el frontend------
+dist/
+
+# ------archivos del sistema y del editor------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
