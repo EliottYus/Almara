@@ -1,77 +1,43 @@
-# Almara
+PROGRAMACION WEB 3
+-------------------
+Almara ♡ — Pastelería y cafetería
 
-Sitio web para la pastelería Almara. Incluye una página pública con el menú y un panel para gestionar productos, clientes y usuarios.
+Sitio web de la pastelería Almara: una página pública con el menú de productos y un panel interno para administrar el negocio de forma segura.
 
-- Sitio: https://eliottyus.github.io/Almara/
-- API: https://almara-api.onrender.com/api/docs
+Sitio: https://eliottyus.github.io/Almara/
+Documentación de la API (Swagger): https://almara-api.onrender.com/api/docs
+Objetivo
 
-## Funciones
+Dar a Almara una vitrina en internet donde los clientes puedan ver el menú, y una herramienta para que el personal administre productos y clientes, con control de acceso, reportes y un historial de actividad.
 
-En la página pública se pueden consultar los productos activos, filtrarlos por categoría y ver las promociones y la información del negocio.
+Qué hace
 
-El panel permite gestionar productos y clientes. El administrador también puede gestionar usuarios, consultar reportes y revisar el historial de actividad. Los registros se desactivan en vez de borrarse y, cuando corresponde, se pueden reactivar.
+Página pública
 
-El acceso al panel requiere una cuenta. La aplicación incluye permisos por rol, captcha en el inicio de sesión, bloqueo temporal tras varios intentos fallidos y recuperación de contraseña.
+Portada, menú de productos con filtro por categoría, promociones, sección "Nosotros" y ubicación.
+Solo se muestran los productos activos.
+Diseño adaptable a celular.
 
-## Roles
+Panel interno
 
-| Función | Empleado | Administrador |
-| --- | :---: | :---: |
-| Consultar y editar productos y clientes | Sí | Sí |
-| Desactivar clientes | Sí | Sí |
-| Desactivar o reactivar productos | No | Sí |
-| Reactivar clientes | No | Sí |
-| Gestionar usuarios, reportes y actividad | No | Sí |
+Productos: agregar al menú, editar, desactivar y reactivar.
+Clientes: registrar, editar, desactivar y reactivar.
+Usuarios: cambiar el rol, activar, desactivar y desbloquear cuentas.
+Reportes: descarga en PDF (general, productos y clientes) y gráficos estadísticos.
+Actividad: historial de ingresos, salidas e intentos fallidos con usuario, IP, navegador, fecha y hora.
 
-## Tecnologías
+Eliminación lógica. Los registros no se borran de la base de datos: se marcan como inactivos y se pueden reactivar.
 
-- **Frontend:** React, Vite, React Router y Chart.js
-- **Backend:** Node.js y Express
-- **Base de datos:** PostgreSQL
-- **Otros:** bcrypt, JWT, svg-captcha, PDFKit y Swagger
-
-## Ejecutar en local
-
-Se necesita Node.js 20 o superior y una base de datos PostgreSQL.
-
-1. Configura el backend en `backend/.env` con estos valores:
-
-   ```env
-   DATABASE_URL=tu_url_de_postgresql
-   JWT_SECRET=una_clave_aleatoria_de_al_menos_32_caracteres
-   ADMIN_CONTRASENA=una_contrasena_segura
-   ```
-
-   La aplicación crea las tablas al iniciar. Si no existe un administrador, crea uno con el usuario `admin` y la contraseña indicada en `ADMIN_CONTRASENA`.
-
-2. En una terminal, instala las dependencias e inicia el backend:
-
-   ```bash
-   cd backend
-   npm install
-   npm run dev
-   ```
-
-   La API queda disponible en `http://localhost:4000`; su documentación está en `http://localhost:4000/api/docs`.
-
-3. En otra terminal, instala las dependencias e inicia el frontend:
-
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-   Vite mostrará la dirección local para abrir la página. Para usar una API distinta a la local, define `VITE_API_URL` con la dirección base de la API, por ejemplo `https://almara-api.onrender.com/api`.
-
-## Publicación
-
-El frontend está configurado para GitHub Pages y el archivo `render.yaml` contiene la configuración del backend para Render. El backend necesita una base de datos PostgreSQL; las credenciales y claves se configuran como variables de entorno en el servicio y no deben subirse al repositorio.
-
-## Estructura
-
-```text
-backend/       API, base de datos y documentación Swagger
-frontend/      Sitio público y panel de administración
-render.yaml    Configuración del servicio de backend en Render
-```
+Seguridad
+Contraseñas: se clasifican como débiles, intermedias o fuertes; las débiles se rechazan. Se guardan cifradas con bcrypt.
+Inicio de sesión: captcha de imagen de un solo uso y sesión con token.
+Bloqueo: tras 3 intentos fallidos la cuenta se bloquea por 2 minutos, con cuenta regresiva en pantalla.
+Recuperación de contraseña: enlace de un solo uso que vence en 15 minutos.
+Inactividad: la sesión se cierra tras 15 minutos sin actividad.
+Validaciones: los datos se revisan en el navegador y otra vez en el servidor.
+Roles
+	Empleado	Administrador
+Ver, agregar y editar productos y clientes	✔	✔
+Desactivar clientes	✔	✔
+Desactivar / reactivar productos y reactivar clientes	✘	✔
+Usuarios, reportes, PDF y actividad	✘	✔
