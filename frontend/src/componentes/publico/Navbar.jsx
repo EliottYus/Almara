@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
+
+// ------baja a una seccion de la pagina------
 export function irASeccion(evento, id) {
   evento.preventDefault();
   const seccion = document.getElementById(id);
   if (seccion) seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+// ------barra de arriba------
 export function Navbar() {
   const { usuario } = useAuth();
 
@@ -25,10 +29,6 @@ export function Navbar() {
         <Link to={usuario ? '/panel' : '/login'} className="login-nav">
           {usuario ? 'Ir al panel' : 'Iniciar sesión'}
         </Link>
-
-        <a href="#menu" className="boton-nav" onClick={(evento) => irASeccion(evento, 'menu')}>
-          Ver menú ✿
-        </a>
       </div>
     </header>
   );
