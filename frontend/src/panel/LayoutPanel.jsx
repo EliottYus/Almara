@@ -38,7 +38,6 @@ export function LayoutPanel() {
           <p>{NOMBRE_ROL[usuario.rol]}</p>
           <NavLink to="/panel" end className={claseMenu}>🏠 Inicio</NavLink>
           <NavLink to="/panel/productos" className={claseMenu}>🧁 Productos</NavLink>
-          <NavLink to="/panel/clientes" className={claseMenu}>👥 Clientes</NavLink>
           {esAdmin && <NavLink to="/panel/usuarios" className={claseMenu}>🔑 Usuarios</NavLink>}
           {esAdmin && <NavLink to="/panel/reportes" className={claseMenu}>📊 Reportes</NavLink>}
           {esAdmin && <NavLink to="/panel/actividad" className={claseMenu}>🕒 Actividad</NavLink>}
