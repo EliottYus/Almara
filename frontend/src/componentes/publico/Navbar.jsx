@@ -20,7 +20,6 @@ export function Navbar() {
 
       <nav className="nav-links">
         <a href="#inicio" onClick={(evento) => irASeccion(evento, 'inicio')}>Inicio</a>
-        <a href="#menu" onClick={(evento) => irASeccion(evento, 'menu')}>Nuestro menú</a>
         <a href="#promociones" onClick={(evento) => irASeccion(evento, 'promociones')}>Promociones</a>
         <a href="#nosotros" onClick={(evento) => irASeccion(evento, 'nosotros')}>Nosotros</a>
       </nav>
